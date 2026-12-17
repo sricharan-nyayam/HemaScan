@@ -33,7 +33,7 @@ pip install -r requirements.txt
 python -m uvicorn app:app --app-dir backend --port 8000
 ```
 
-Open **http://localhost:8000**.
+Once the server starts, open the local development address shown in your terminal (port 8000). This is a local run, not a public deployment.
 
 - **Screen tab:** fill in the patient, take or upload a photo (or click *Try a sample image*), then click Analyse.
 - **Dashboard tab:** click **Load demo data** to fill the map with sample screenings.
