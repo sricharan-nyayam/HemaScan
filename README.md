@@ -2,9 +2,11 @@
 
 **DSH Hacks V2 · AI x Healthcare**
 
-About 1 in 4 people in the world have anaemia, and more than half of women in India do (NFHS-5). Most never get tested, because the test needs a needle, a lab and money.
+HemaScan is my AI × Healthcare hackathon and research project. It explores non-invasive anaemia screening from smartphone photographs of the inner lower eyelid, combining image quality checks, computer vision, explainable colour analysis and a Python/FastAPI application.
 
-HemaScan lets a community health worker screen someone in about 30 seconds. They photograph the inside of the lower eyelid with an ordinary phone. The AI measures how pale the eyelid is, estimates haemoglobin, explains the result aloud in the patient's language, and refers high-risk patients to the nearest health centre. A dashboard shows which villages are hotspots.
+> **Research prototype — not a diagnostic device.** The default haemoglobin estimation formula is uncalibrated. Clinical validation and comparison with laboratory measurements are required before real-world screening use. Synthetic samples and referral locations are for demonstrations.
+
+**Explore the implementation:** [Computer vision pipeline](backend/analysis.py) · [FastAPI server](backend/app.py) · [Model calibration](train/calibrate.py) · [Web interface](frontend/index.html)
 
 ## Features
 
@@ -25,7 +27,8 @@ HemaScan lets a community health worker screen someone in about 30 seconds. They
 Requires Python 3.10+.
 
 ```bash
-cd hemascan
+git clone https://github.com/sricharan-nyayam/HemaScan.git
+cd HemaScan
 pip install -r requirements.txt
 python -m uvicorn app:app --app-dir backend --port 8000
 ```
@@ -48,7 +51,7 @@ Without a key, the app uses its built-in templates.
 
 ## Make it accurate with real data (important for judging)
 
-The app starts with an **uncalibrated** default formula. Calibrate it on real photos:
+The app starts with an **uncalibrated** default formula. No fitted calibration file or measured validation metrics are published in this repository. Calibrate it on real photos:
 
 1. Download the **Eyes Defy Anemia** dataset from Kaggle: real eyelid photos with lab Hb values, from India and Italy.
 2. Build the label file:
@@ -82,7 +85,7 @@ pip install pytest httpx
 python -m pytest -q
 ```
 
-The 53 tests cover the WHO 2024 cut-offs for every group, colour maths, rejection of bad photos (dark, plain skin, no eyelid), referral rules, all explanation templates, and the full API flow.
+The documented 53-test suite covers the WHO 2024 cut-offs for every group, colour maths, rejection of bad photos (dark, plain skin, no eyelid), referral rules, all explanation templates, and the full API flow.
 
 ## How it works
 
@@ -119,18 +122,12 @@ data/      hemascan.db (created on first run)
 ## Next steps
 
 Offline mode (run the model in the browser), a colour-calibration card, a fingernail-bed photo as a second signal, SMS referrals, and a pilot with ASHA workers.
-## Project Development
+## Author & maintainer
 
-HemaScan was collaboratively developed for DSH Hacks V2 under the AI × Healthcare track.
+**Sricharan Reddy Nyayam** — [GitHub profile](https://github.com/sricharan-nyayam)
 
-### Repository Maintainer
+HemaScan is my personal project, developed for DSH Hacks V2 in the AI × Healthcare track. This repository is my research and portfolio implementation.
 
-**Sri Charan Reddy Nyayam**
-
-- GitHub: [sricharanreddynyayam-crypto](https://github.com/sricharanreddynyayam-crypto)
-
-This repository serves as my independent development and portfolio version of HemaScan, preserving the original project contributions.
-
-## Project Status
+## Project status
 
 Research and hackathon prototype. Further model calibration, clinical validation, and real-world testing are required before clinical use.
